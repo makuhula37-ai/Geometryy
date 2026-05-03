@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Geometry in 30 Minutes | Form One (Tanzania Secondary School)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f9f0;
+            color: #1e2a1e;
+            line-height: 1.5;
+            padding: 1rem;
+        }
+
+        /* main container */
+        .lesson-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            padding: 1.5rem 2rem 2.5rem;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(135deg, #1e5631, #2d6a4f);
+            margin: -1.5rem -2rem 1.8rem -2rem;
+            padding: 2rem 2rem 1.8rem;
+            color: white;
+            border-radius: 0 0 2rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 span {
+            background: #ffb74d;
+            color: #1e3a2f;
+            font-size: 1.1rem;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .timer-card {
+            background: #fef9e4;
+            border-left: 8px solid #f4a261;
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            margin: 1.2rem 0 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+        }
+
+        .timer-box .minutes {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: monospace;
+            background: #2d6a4f;
+            color: white;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+        }
+
+        .timer-box span:last-child {
+            font-weight: 500;
+            color: #2d3748;
+        }
+
+        .btn-timer {
+            background: #2d6a4f;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.6rem 1.5rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .btn-timer:hover {
+            background: #1e5631;
+            transform: scale(0.98);
+        }
+
+        /* topic sections */
+        .section {
+            background: #fefcf5;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            padding: 1.2rem 1.5rem;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e9f0e6;
+            transition: all 0.2s;
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            background: #e9f5e9;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 30px;
+            color: #1b4d2e;
+            margin-bottom: 1rem;
+        }
+
+        .section h3 {
+            font-size: 1.25rem;
+            margin: 0.8rem 0 0.5rem;
+            color: #2d6a4f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .geometry-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+
+        .shape-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            text-align: center;
+            width: 130px;
+            box-shadow: 0 8px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cfdfc9;
+            transition: transform 0.2s;
+        }
+
+        .shape-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .shape-svg {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+        }
+
+        .formula-badge {
+            background: #eef2e6;
+            font-family: monospace;
+            font-weight: bold;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .interactive-area {
+            background: #e6f2e6;
+            border-radius: 1.2rem;
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .angle-demo {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        button, .ex-button {
+            background: #2d6a4f;
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .ex-button-outline {
+            background: white;
+            border: 1px solid #2d6a4f;
+            color: #2d6a4f;
+        }
+
+        .quiz-card {
+            background: #fff7e8;
+            border-radius: 1.2rem;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: #f3f8f0;
+            padding: 8px 12px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .quiz-option:hover {
+            background: #d8e6d0;
+        }
+
+        .feedback {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            border-top: 1px solid #cfe3cf;
+            padding-top: 1.5rem;
+            font-size: 0.85rem;
+            color: #446d48;
+        }
+
+        @media (max-width: 700px) {
+            .lesson-container {
+                padding: 1rem;
+            }
+            .hero {
+                margin: -1rem -1rem 1.5rem -1rem;
+                padding: 1.5rem;
+            }
+            .section {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="lesson-container">
+    <div class="hero">
+        <h1>
+            📐 Geometry in 30 Minutes 
+            <span>Form One - Tanzania</span>
+        </h1>
+        <p>Points, Lines, Angles, 2D Shapes & Perimeter | Quick & Interactive Lesson</p>
+        <p style="font-size:0.95rem; margin-top: 8px;">📖 Based on Tanzanian Secondary School Syllabus (Basic Geometry Concepts)</p>
+    </div>
+
+    <!-- TIMER + pacing -->
+    <div class="timer-card">
+        <div class="timer-box">
+            <span class="minutes" id="timerDisplay">30</span>
+            <span>minutes remaining</span>
+        </div>
+        <div>
+            <button class="btn-timer" id="startTimerBtn">⏱️ Start 30-min session</button>
+            <button class="btn-timer" id="resetTimerBtn" style="background:#a57c4b;">⟳ Reset</button>
+        </div>
+        <div style="font-size:0.9rem;">🎯 Follow the steps: Basics → Angles → Shapes → Quiz</div>
+    </div>
+
+    <!-- STEP 1: Points, lines, rays -->
+    <div class="section">
+        <h2>📌 1. Points, Lines & Rays (5 min)</h2>
+        <p><strong>Point:</strong> A location, named by a capital letter (e.g., <strong>A, B</strong>). <strong>Line:</strong> Straight path extending forever in both directions. <strong>Line segment:</strong> Part of a line with two endpoints. <strong>Ray:</strong> One endpoint, goes forever in one direction.</p>
+        <div style="background:#fff; border-radius: 1rem; padding: 0.8rem; margin: 0.8rem 0; text-align: center;">
+            <svg width="300" height="70" viewBox="0 0 400 60" style="max-width:100%">
+                <circle cx="30" cy="30" r="4" fill="#1e5631" /><text x="20" y="20" font-size="12">A</text>
+                <circle cx="130" cy="30" r="4" fill="#1e5631" /><text x="120" y="20" font-size="12">B</text>
+                <line x1="30" y1="30" x2="130" y2="30" stroke="#2d6a4f" stroke-width="3" stroke-dasharray="4 2" />
+                <text x="70" y="15" font-size="11">Segment AB</text>
+                <line x1="200" y1="30" x2="350" y2="30" stroke="#e9a23b" stroke-width="3" marker-end="url(#arrow)" />
+                <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#e9a23b" /></marker></defs>
+                <text x="260" y="18" font-size="11">Ray CD (C at 200,30)</text>
+                <circle cx="200" cy="30" r="4" fill="#e9a23b" />
+            </svg>
+        </div>
+        <p>✅ <strong>Key fact:</strong> Two points determine a line. Use capital letters to name points.</p>
+    </div>
+
+    <!-- STEP 2: Angles & types -->
+    <div class="section">
+        <h2>📐 2. Angles & Their Types (8 min)</h2>
+        <p>An angle is formed by two rays sharing a common endpoint (vertex). Measured in degrees (°).</p>
+        <div class="geometry-grid" style="justify-content:space-evenly">
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><line x1="20" y1="50" x2="20" y2="15" stroke="black" stroke-width="2"/><line x1="20" y1="50" x2="50" y2="50" stroke="black" stroke-width="2"/><path d="M20,40 A10,10 0 0,1 30,50" fill="none" stroke="red" stroke-width="2"/><text x="25" y="38" font-size="9">30°</text></svg></div><div>Acute <br> &lt; 90°</div></div>
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><line x1="20" y1="50" x2="20" y2="15" stroke="black" stroke-width="2"/><line x1="20" y1="50" x2="50" y2="50" stroke="black" stroke-width="2"/><path d="M20,20 A30,30 0 0,1 45,50" fill="none" stroke="blue" stroke-width="2"/><text x="30" y="33" font-size="9">90°</text></svg></div><div>Right <br> = 90°</div></div>
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><line x1="35" y1="50" x2="20" y2="20" stroke="black" stroke-width="2"/><line x1="35" y1="50" x2="55" y2="20" stroke="black" stroke-width="2"/><path d="M28,35 A25,25 0 0,1 45,30" fill="none" stroke="green" stroke-width="2"/><text x="30" y="30" font-size="9">120°</text></svg></div><div>Obtuse<br> > 90°</div></div>
+        </div>
+        <div class="interactive-area">
+            <h3>⚡ Interactive Angle Explorer</h3>
+            <div class="angle-demo">
+                <canvas id="angleCanvas" width="200" height="200" style="width:200px; height:200px"></canvas>
+                <div>
+                    <p>Move slider to change angle (degrees)</p>
+                    <input type="range" id="angleSlider" min="0" max="180" value="60" step="1">
+                    <p>Current angle: <strong id="angleValue">60</strong>° — <span id="angleType">Acute angle</span></p>
+                    <p style="font-size:0.8rem;">👆 Vertex at center, one ray fixed horizontally.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STEP 3: Basic 2D Shapes & Perimeter (10 min) -->
+    <div class="section">
+        <h2>🔷 3. 2D Shapes: Perimeter & Properties (8-10 min)</h2>
+        <div class="geometry-grid">
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="15" y="20" width="40" height="30" fill="#cfe3cf" stroke="#2d6a4f" stroke-width="2"/></svg></div><div>Rectangle</div><div class="formula-badge">P = 2(l+w)</div></div>
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><polygon points="35,15 55,55 15,55" fill="#cfe3cf" stroke="#2d6a4f" stroke-width="2"/></svg></div><div>Triangle</div><div class="formula-badge">P = a+b+c</div></div>
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="20" fill="#cfe3cf" stroke="#2d6a4f" stroke-width="2"/></svg></div><div>Circle</div><div class="formula-badge">Circum = 2πr</div></div>
+            <div class="shape-card"><div class="shape-svg"><svg width="70" height="70" viewBox="0 0 70 70"><polygon points="35,10 60,30 50,60 20,60 10,30" fill="#cfe3cf" stroke="#2d6a4f" stroke-width="2"/></svg></div><div>Pentagon</div><div class="formula-badge">P = 5 × s</div></div>
+        </div>
+        <div class="interactive-area">
+            <h3>📏 Try a Perimeter Challenge</h3>
+            <p>Rectangle with length = 8 cm and width = 5 cm. What is the perimeter?</p>
+            <div class="controls">
+                <input type="number" id="perimeterAnswer" placeholder="Your answer (cm)" style="padding: 6px 12px; border-radius: 30px; border:1px solid #ccc;">
+                <button id="checkPerimeterBtn">Check ✅</button>
+                <span id="perimeterFeedback" style="margin-left: 10px; font-weight:bold;"></span>
+            </div>
+            <p class="formula-badge">Formula: Perimeter of rectangle = 2 × (length + width)</p>
+        </div>
+    </div>
+
+    <!-- STEP 4: quick QUIZ (5 min) -->
+    <div class="section">
+        <h2>🧠 4. Quick Quiz (5 min) — Test Yourself!</h2>
+        <div class="quiz-card">
+            <p><strong>Q1:</strong> An angle that measures exactly 90° is called:</p>
+            <div class="quiz-options" id="quiz1Options">
+                <div class="quiz-option" data-q="1" data-val="acute">Acute angle</div>
+                <div class="quiz-option" data-q="1" data-val="right">Right angle</div>
+                <div class="quiz-option" data-q="1" data-val="obtuse">Obtuse angle</div>
+            </div>
+            <div id="quiz1Feedback" class="feedback"></div>
+
+            <p style="margin-top: 1rem;"><strong>Q2:</strong> What is the perimeter of a square with side length 6 cm?</p>
+            <div class="quiz-options" id="quiz2Options">
+                <div class="quiz-option" data-q="2" data-val="12">12 cm</div>
+                <div class="quiz-option" data-q="2" data-val="24">24 cm</div>
+                <div class="quiz-option" data-q="2" data-val="36">36 cm</div>
+            </div>
+            <div id="quiz2Feedback" class="feedback"></div>
+
+            <p style="margin-top: 1rem;"><strong>Q3:</strong> A line segment has ____ endpoints?</p>
+            <div class="quiz-options" id="quiz3Options">
+                <div class="quiz-option" data-q="3" data-val="one">One</div>
+                <div class="quiz-option" data-q="3" data-val="two">Two</div>
+                <div class="quiz-option" data-q="3" data-val="zero">Zero</div>
+            </div>
+            <div id="quiz3Feedback" class="feedback"></div>
+            <button id="resetQuizBtn" style="margin-top: 15px; background:#6c9e6b;">⟳ Reset Quiz</button>
+        </div>
+        <p style="margin-top:0.5rem;">⭐ All answers are found in the lesson! Check yourself.</p>
+    </div>
+
+    <!-- conclusion & key summary -->
+    <div style="background:#ebf3e8; border-radius: 1.2rem; padding: 1rem; margin: 1rem 0;">
+        <p>🎓 <strong>Summary for Form One:</strong> Geometry is about shapes, sizes, and spaces. Remember: 
+        <br>✔ Points, lines and rays are the building blocks. 
+        <br>✔ Angles are measured in degrees (acute &lt;90, right=90, obtuse>90). 
+        <br>✔ Perimeter = sum of all sides of a 2D shape.
+        <br>📚 <em>Practice drawing shapes and measuring angles at home!</em> </p>
+    </div>
+    <footer>
+        🇹🇿 Tanzania Secondary School | Form One Mathematics | 30-Minute Interactive Lesson<br>
+        © 2025 — Learn geometry with confidence!
+    </footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // TIMER functionality (30 minutes countdown)
+    // --------------------------------------------------------------
+    let timerInterval = null;
+    let timeLeft = 30;    // minutes
+    const timerDisplay = document.getElementById('timerDisplay');
+    const startBtn = document.getElementById('startTimerBtn');
+    const resetBtn = document.getElementById('resetTimerBtn');
+
+    function updateTimerUI() {
+        timerDisplay.innerText = timeLeft;
+        if(timeLeft === 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            alert("⏰ 30 minutes finished! Well done! You've completed the geometry lesson. Revise any part again.");
+        }
+    }
+
+    function startTimer() {
+        if(timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if(timeLeft > 0) {
+                timeLeft--;
+                updateTimerUI();
+            } else {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }, 60000); // every minute
+    }
+
+    startBtn.addEventListener('click', () => {
+        if(timerInterval) clearInterval(timerInterval);
+        if(timeLeft <= 0) timeLeft = 0;
+        startTimer();
+    });
+    resetBtn.addEventListener('click', () => {
+        if(timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+        timeLeft = 30;
+        updateTimerUI();
+    });
+
+    // --------------------------------------------------------------
+    // Interactive Angle Canvas
+    // --------------------------------------------------------------
+    const canvas = document.getElementById('angleCanvas');
+    const ctx = canvas.getContext('2d');
+    const angleSlider = document.getElementById('angleSlider');
+    const angleValueSpan = document.getElementById('angleValue');
+    const angleTypeSpan = document.getElementById('angleType');
+
+    function drawAngle(degrees) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const centerX = canvas.width/2;
+        const centerY = canvas.height/2;
+        const radius = 70;
+        // fixed ray along positive x-axis (to the right)
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(centerX + radius, centerY);
+        ctx.strokeStyle = "#1e5631";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // second ray based on angle (convert degrees to radians)
+        const rad = (degrees * Math.PI) / 180;
+        const endX = centerX + radius * Math.cos(rad);
+        const endY = centerY - radius * Math.sin(rad); // y inverted in canvas
+        ctx.beginPath();
+        ctx.moveTo(centerX, centerY);
+        ctx.lineTo(endX, endY);
+        ctx.strokeStyle = "#d95b0e";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // draw arc
+        const startAngle = 0;
+        const endAngleRad = rad;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 35, startAngle, endAngleRad, rad < 0);
+        ctx.strokeStyle = "#f4a261";
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
+        // show degrees label
+        ctx.fillStyle = "#2d6a4f";
+        ctx.font = "bold 14px 'Segoe UI'";
+        const midAngle = rad / 2;
+        const labelX = centerX + 45 * Math.cos(midAngle);
+        const labelY = centerY - 45 * Math.sin(midAngle);
+        ctx.fillText(degrees + "°", labelX-8, labelY-4);
+        // vertex dot
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 5, 0, 2*Math.PI);
+        ctx.fillStyle = "#2c553c";
+        ctx.fill();
+    }
+
+    function updateAngle() {
+        let deg = parseInt(angleSlider.value);
+        angleValueSpan.innerText = deg;
+        if (deg < 90) angleTypeSpan.innerText = "Acute angle";
+        else if (deg === 90) angleTypeSpan.innerText = "Right angle";
+        else if (deg > 90 && deg < 180) angleTypeSpan.innerText = "Obtuse angle";
+        else if (deg === 180) angleTypeSpan.innerText = "Straight angle";
+        else angleTypeSpan.innerText = "Angle";
+        drawAngle(deg);
+    }
+    angleSlider.addEventListener('input', updateAngle);
+    updateAngle();
+
+    // --------------------------------------------------------------
+    // Perimeter challenge
+    // --------------------------------------------------------------
+    const perimeterAnswerInp = document.getElementById('perimeterAnswer');
+    const checkPerimeterBtn = document.getElementById('checkPerimeterBtn');
+    const perimeterFeedback = document.getElementById('perimeterFeedback');
+    checkPerimeterBtn.addEventListener('click', () => {
+        const userVal = parseFloat(perimeterAnswerInp.value);
+        if(isNaN(userVal)) {
+            perimeterFeedback.innerText = "❌ Enter a number!";
+            perimeterFeedback.style.color = "red";
+        } else {
+            const correctPerimeter = 2 * (8 + 5); // 26 cm
+            if(userVal === correctPerimeter) {
+                perimeterFeedback.innerText = "✅ Perfect! Perimeter = 26 cm. Great work!";
+                perimeterFeedback.style.color = "#1e5a2f";
+            } else {
+                perimeterFeedback.innerText = `⚠️ Not quite. Perimeter = 2×(8+5) = ${correctPerimeter} cm. Try again!`;
+                perimeterFeedback.style.color = "#b34e1a";
+            }
+        }
+    });
+
+    // --------------------------------------------------------------
+    // Quiz logic (simple)
+    // --------------------------------------------------------------
+    const quizFeedback = {
+        1: document.getElementById('quiz1Feedback'),
+        2: document.getElementById('quiz2Feedback'),
+        3: document.getElementById('quiz3Feedback')
+    };
+    const quizAnswers = {
+        1: "right",
+        2: "24",
+        3: "two"
+    };
+    // store user selections to avoid double spamming but we allow re-select
+    function handleQuizOption(question, selectedVal) {
+        const isCorrect = (quizAnswers[question] === selectedVal);
+        const feedbackDiv = quizFeedback[question];
+        if(isCorrect) {
+            feedbackDiv.innerHTML = "✔️ Correct! Good job!";
+            feedbackDiv.style.color = "#1f6d3a";
+        } else {
+            let correctAnswerText = "";
+            if(question === 1) correctAnswerText = "Right angle (90°)";
+            if(question === 2) correctAnswerText = "24 cm (since 4 × 6 = 24)";
+            if(question === 3) correctAnswerText = "Two endpoints";
+            feedbackDiv.innerHTML = `❌ Oops! Correct answer: ${correctAnswerText}. Review the lesson.`;
+            feedbackDiv.style.color = "#b3413a";
+        }
+    }
+
+    // attach event listeners to quiz options
+    const allQuizOptions = document.querySelectorAll('.quiz-option');
+    allQuizOptions.forEach(opt => {
+        opt.addEventListener('click', (e) => {
+            const qNum = parseInt(opt.getAttribute('data-q'));
+            const val = opt.getAttribute('data-val');
+            handleQuizOption(qNum, val);
+        });
+    });
+
+    // reset quiz feedback
+    const resetQuizBtn = document.getElementById('resetQuizBtn');
+    resetQuizBtn.addEventListener('click', () => {
+        for(let i=1; i<=3; i++) {
+            if(quizFeedback[i]) {
+                quizFeedback[i].innerHTML = "";
+            }
+        }
+        // also reset perimeter feedback if needed
+        perimeterFeedback.innerText = "";
+        perimeterAnswerInp.value = "";
+        // Reset angle slider just for fun
+        angleSlider.value = 60;
+        updateAngle();
+    });
+
+    // Bonus: add little tip for students
+    console.log("Welcome Form One! Enjoy learning geometry.");
+</script>
+</body>
+</html>
